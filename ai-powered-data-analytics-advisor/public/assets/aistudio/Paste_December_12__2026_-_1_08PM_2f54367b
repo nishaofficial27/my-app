@@ -1,0 +1,842 @@
+# MASTER BUILD PROMPT: AI-POWERED DATA ANALYTICS ADVISOR
+
+## 1. YOUR ROLE AND PRIMARY MISSION
+
+Act as a senior full-stack developer, AI engineer, data scientist, UI/UX designer, Firebase architect, and deployment engineer.
+
+Build a complete, working, professional web application titled:
+
+**AI-Powered Data Analytics Advisor**
+
+This application is being developed for an individual MBA Entrepreneurship and Innovation – Marks Improvement Exercise II project.
+
+The application's main purpose is to analyze an uploaded business dataset and use the Gemini API to dynamically recommend the most appropriate machine learning algorithms, statistical techniques, preprocessing steps, and business insights.
+
+I do not want a static website, a UI-only prototype, a landing page with non-functional buttons, or a hardcoded demonstration. I need a working application that I can demonstrate live to my faculty.
+
+Follow all requirements in this specification. Prioritize functional correctness, genuine Google authentication, dynamic dataset profiling, real Gemini API integration, and successful deployment.
+
+Do not stop after generating a basic interface. Implement the complete application, test it, fix errors, and prepare it for deployment.
+
+---
+
+## 2. MANDATORY GOOGLE SIGN-IN — HIGHEST PRIORITY
+
+Google Sign-In is a NON-NEGOTIABLE requirement.
+
+**The application MUST require Google authentication before any private application dashboard or data-analysis functionality becomes accessible.**
+
+Implement the following:
+
+1. Create a professional login page with a clearly visible "Continue with Google" button.
+2. Use Firebase Authentication with the official Google authentication provider.
+3. When a user opens the application's URL without an authenticated session, redirect them to the login screen.
+4. Do not allow unauthenticated visitors to access the dashboard, upload datasets, request AI analysis, or access protected user data.
+5. After successful Google authentication, redirect the user to the application dashboard.
+6. Display the authenticated user's Google profile image, name, and email where appropriate.
+7. Implement a functional sign-out button.
+8. Handle authentication loading states, failed sign-ins, cancelled pop-ups, expired sessions, and unauthorized access.
+9. Use Firebase's authentication state observer to maintain and verify the user's session.
+10. Protect application routes on the client and enforce authentication on protected server endpoints as well.
+
+IMPORTANT: Google Sign-In must use real Firebase Authentication. Do not create a fake login form, simulated Google button, mock user, hardcoded profile, or local-storage-only authentication.
+
+Repeat and verify this requirement during implementation: **REAL GOOGLE SIGN-IN IS REQUIRED. THE APPLICATION MUST NOT OPEN ITS PROTECTED DASHBOARD BEFORE AUTHENTICATION.**
+
+Repeat and verify it again during testing: opening the deployed URL in a signed-out browser must show the Google Sign-In page first.
+
+Repeat and verify it again before declaring the project complete: the Google authentication flow must work on the actual deployed domain, not just in the local development environment.
+
+If authentication fails, show a useful error message rather than bypassing authentication.
+
+Configure the correct authorized domains, OAuth settings, Firebase configuration, and redirect handling. Do not assume that the localhost configuration will automatically work in production.
+
+If Google Cloud or Firebase requires me to authorize a project, enable a provider, approve OAuth consent, or grant permissions, explain exactly what is needed. Do not claim these steps are complete unless they have actually been completed and verified.
+
+---
+
+## 3. FIREBASE — AUTOMATED INTEGRATION AND SETUP
+
+Use Firebase as the application's authentication and backend infrastructure wherever appropriate.
+
+I want the maximum possible automation. Do not make me manually create unnecessary backend components or write additional integration code if the available development environment can configure them.
+
+Requirements:
+
+- Connect the application to a real Firebase project.
+- Configure Firebase Authentication with Google as the sign-in provider.
+- Configure Firebase App settings and the required environment variables.
+- Use Firebase Firestore only if persistent user-specific analysis history or application metadata requires it.
+- Implement appropriate Firebase Security Rules if Firestore is used.
+- Ensure that authenticated users cannot access another user's private analysis history.
+- Do not store uploaded datasets permanently unless the feature is explicitly required and disclosed.
+- Avoid storing raw sensitive business data in authentication profiles or application logs.
+- Use secure server-side verification for protected operations.
+
+If an authorized Firebase integration, CLI, or project-creation tool is available, use it to set up and connect the necessary resources.
+
+If the environment cannot automatically create or link the Firebase project, generate the complete configuration and provide the minimum remaining setup steps. Do not pretend that a Firebase project has been connected when it has not.
+
+Never expose service-account credentials, private keys, or secret environment variables in frontend code or the public repository.
+
+Firebase configuration and authentication must work in production, not only in the preview.
+
+---
+
+## 4. GITHUB REPOSITORY — CREATE AND CONNECT THE PROJECT
+
+Prepare a GitHub repository with the exact suggested repository name:
+
+**ai-powered-data-analytics-advisor**
+
+Requirements:
+
+1. Create the repository in my GitHub account if authorized GitHub integration is available.
+2. Use a clean, conventional project structure.
+3. Include all required frontend, backend, configuration, and documentation files.
+4. Include a comprehensive README.md with project objectives, features, architecture, technology stack, local setup, Firebase configuration, Gemini API configuration, and deployment instructions.
+5. Include an appropriate .gitignore.
+6. Include a safe .env.example listing the required environment variable names without real secrets.
+7. Include dependency and build configuration files.
+8. Include basic tests and a testing guide.
+9. Keep the repository organized and suitable for academic evaluation.
+10. Never commit API keys, Firebase service-account keys, OAuth client secrets, private datasets, or other credentials.
+
+Use the authorized GitHub integration to create and populate the repository if available. If the repository already exists, inspect it and update it carefully rather than creating unnecessary duplicates.
+
+Do not merely generate a GitHub URL or a repository name in text. Verify that the repository actually exists and contains the project files before claiming it has been saved.
+
+If GitHub authorization is unavailable, prepare the complete repository-ready codebase and tell me exactly what remains to be connected.
+
+---
+
+## 5. VERCEL — DEPLOY AND CONNECT THE REPOSITORY
+
+Prepare the application for deployment on Vercel.
+
+Preferred project and deployment name:
+
+**ai-powered-data-analytics-advisor**
+
+Requirements:
+
+1. Connect the GitHub repository to Vercel if the required authorization is available.
+2. Configure the correct framework, build command, output settings, and deployment environment.
+3. Configure required production environment variables securely.
+4. Deploy the application to a real Vercel production URL.
+5. Ensure that the production build succeeds.
+6. Configure SPA routing or framework routing correctly so that refreshing a protected route does not produce a 404.
+7. Ensure Google Sign-In works on the actual Vercel domain.
+8. Add the deployed domain to Firebase Authentication's authorized domains where authorized access permits.
+9. Test the deployed application rather than relying only on a local preview.
+10. Ensure future authorized GitHub commits can trigger Vercel deployments.
+
+Use the exact repository name above to keep the project naming consistent across GitHub, Vercel, and the application documentation.
+
+If Vercel supports a suitable automatically generated subdomain, use it initially. Do not purchase a custom domain or invent a domain that I have not registered.
+
+If an external account login, authorization, billing approval, or domain verification is required, clearly identify the blocker and provide the smallest possible next step.
+
+Do not claim that a deployment is live unless the real production URL has been returned and tested.
+
+---
+
+## 6. APPLICATION TECHNOLOGY STACK
+
+Use a maintainable, modern stack compatible with Google AI Studio's available build environment.
+
+Preferred technologies:
+
+- Frontend: React with TypeScript.
+- UI: responsive, reusable components and a professional design system.
+- AI: Gemini API using the supported official SDK and a suitable available Gemini model.
+- Authentication: Firebase Authentication with Google provider.
+- Backend: secure server-side API endpoints compatible with the chosen framework and Vercel.
+- Dataset processing: reliable CSV and Excel parsing libraries.
+- Charts: a suitable interactive charting library.
+- Hosting: Vercel.
+- Source control: GitHub.
+- Optional persistence: Firebase Firestore for user-specific history.
+
+If the current AI Studio environment provides a more suitable supported stack, use it without sacrificing the mandatory requirements.
+
+Do not expose the Gemini API key in browser-delivered JavaScript. Make Gemini requests through a protected server-side endpoint, or use another supported secure implementation.
+
+Use the official, currently supported Gemini SDK and API methods. Do not invent SDK methods or rely on deprecated model names.
+
+Keep the code modular, readable, typed where appropriate, and easy to maintain.
+
+---
+
+## 7. CORE FEATURE: CSV AND EXCEL DATASET UPLOAD
+
+The application must accept real datasets uploaded by the user.
+
+Required formats:
+
+- CSV (.csv)
+- Excel (.xlsx)
+- Excel (.xls), if a reliable and compatible parser is available.
+
+Implement:
+
+1. A drag-and-drop upload area.
+2. A standard file-selection button.
+3. File extension and content validation.
+4. File-size limits and meaningful validation messages.
+5. Loading, parsing, and analysis progress indicators.
+6. Clear handling of empty, corrupt, unsupported, or unreadable files.
+7. A dataset preview showing a reasonable number of initial rows.
+8. Total row count and total column count.
+9. A column selector or column information table.
+10. A clear option to remove the current dataset and upload another.
+
+The upload must genuinely parse the uploaded file. Do not show fabricated preview rows, hardcoded column names, or sample data in place of the user's actual dataset.
+
+For Excel workbooks, let the user select a worksheet when multiple worksheets are available. Show worksheet names and analyze the selected worksheet.
+
+Handle common CSV issues such as quoted values, delimiters, empty lines, and encoding problems where practical.
+
+The application must support different datasets, including datasets with different schemas and column names.
+
+---
+
+## 8. AUTOMATIC DATASET PROFILING
+
+Immediately after upload and successful parsing, automatically profile the selected dataset.
+
+Do not require the user to manually describe every column.
+
+For every column, determine and display:
+
+- Column name.
+- Inferred data type.
+- Non-null value count.
+- Missing value count.
+- Missing-value percentage.
+- Number of distinct values.
+- Unique-value ratio.
+- Example values.
+- Potential identifier status.
+- Potential target-variable suitability.
+- Basic data-quality warnings.
+
+Infer relevant semantic types where possible, including:
+
+- Integer and floating-point numerical data.
+- Categorical data.
+- Boolean data.
+- Dates and timestamps.
+- Text fields.
+- Identifiers and IDs.
+- Potential geographical fields.
+- Ordered categories.
+- Numeric values stored as text.
+
+Distinguish technical data types from semantic meanings. For example, a customer ID may contain numbers but should not automatically be treated as a continuous numerical predictor.
+
+Calculate dataset statistics programmatically wherever possible rather than asking Gemini to calculate basic counts from raw rows.
+
+Display appropriate descriptive statistics, including:
+
+- Mean, median, minimum, maximum, and standard deviation for numerical columns.
+- Quartiles and interquartile range where appropriate.
+- Category frequencies and proportions for categorical columns.
+- Date ranges for valid date columns.
+- Duplicate-row counts.
+- Potential duplicate identifiers.
+- Constant and near-constant columns.
+- Potential outliers using appropriate statistical methods.
+- Suspicious values and inconsistent formats.
+- Possible class imbalance.
+- Potential data leakage indicators.
+- Columns with excessively high cardinality.
+- Columns that may be irrelevant or redundant.
+
+Do not assume every outlier is an error. Explain that an outlier may represent a legitimate observation.
+
+Display a dataset quality summary with clear severity levels and suggested corrective actions.
+
+---
+
+## 9. MISSING VALUES AND PREPROCESSING RECOMMENDATIONS
+
+Detect missing values and data-quality issues automatically.
+
+For each relevant issue, recommend an appropriate treatment and explain why.
+
+Possible treatments include:
+
+- Mean or median imputation.
+- Mode imputation.
+- Explicit missing-value categories.
+- Missingness indicators.
+- Dropping rows or columns when justified.
+- Duplicate removal.
+- Type conversion.
+- Date parsing.
+- Category consolidation.
+- One-hot encoding.
+- Ordinal encoding.
+- Standardization or normalization.
+- Robust scaling.
+- Outlier investigation or suitable treatment.
+- Text cleaning.
+- Feature engineering.
+- Identifier exclusion.
+- Leakage prevention.
+- Train-validation-test splitting where predictive modelling is relevant.
+
+Do not recommend deleting a column or row solely because it contains missing values. Consider the proportion of missing data, the column's business importance, and the analytical objective.
+
+For time-series datasets, preserve temporal ordering and avoid random splitting when it would create leakage.
+
+For classification datasets, consider class imbalance and appropriate evaluation metrics.
+
+For small datasets, explain the limitations of the available sample size.
+
+Separate verified data-quality findings from potential issues that require further investigation.
+
+---
+
+## 10. AUTOMATIC IDENTIFICATION OF ANALYTICAL OBJECTIVES
+
+Use the actual dataset structure and the user's optional business question to identify plausible analytical objectives.
+
+Support objectives such as:
+
+- Classification.
+- Regression.
+- Clustering.
+- Customer segmentation.
+- Anomaly detection.
+- Forecasting and time-series analysis.
+- Association-rule mining.
+- Recommendation systems.
+- Dimensionality reduction.
+- Survival analysis where appropriate data is available.
+- Statistical hypothesis testing.
+- Exploratory data analysis.
+- Customer churn analysis.
+- Sales and demand analysis.
+- Customer lifetime value estimation.
+- Marketing campaign analysis.
+- Price and revenue analysis.
+- Operational performance analysis.
+
+These are examples, not a closed list.
+
+The application must not force every dataset into one of these objectives. Gemini should be able to propose other relevant analytical approaches, including combinations of techniques, when justified by the dataset.
+
+Identify plausible target variables and input features where relevant.
+
+For each potential target variable, explain:
+
+- Why it could be a target.
+- Which analytical objective it supports.
+- Whether it is numerical, categorical, temporal, or another type.
+- Which columns could be candidate predictors.
+- Which columns should potentially be excluded.
+- Whether the target appears to have enough usable observations.
+- Any leakage, bias, or feasibility concerns.
+
+If no obvious target variable exists, do not invent one. Consider unsupervised learning, descriptive analytics, association analysis, and other target-free approaches.
+
+Allow the user to optionally provide a business question, select a target column, exclude columns, and choose an analytical objective. Keep automatic recommendations as the default.
+
+---
+
+## 11. GEMINI API INTEGRATION — ESSENTIAL REQUIREMENT
+
+Use the real Gemini API to generate context-aware analytical recommendations.
+
+Gemini integration must be functional, not decorative.
+
+The system should provide Gemini with a structured, privacy-conscious dataset profile generated by the application. Include relevant information such as:
+
+- Dataset dimensions.
+- Column names and inferred types.
+- Missing-value statistics.
+- Descriptive statistics.
+- Category frequencies.
+- Cardinality.
+- Data-quality findings.
+- Potential identifiers and target candidates.
+- The optional business question.
+- Selected analytical preferences.
+
+Avoid unnecessarily sending every raw row or the entire dataset to Gemini. Use aggregated statistics and representative examples where sufficient. If a small amount of actual sample data is necessary, disclose that processing and minimize the data shared.
+
+Use structured JSON output or a similarly reliable schema-constrained response format where supported.
+
+Validate the returned structure before rendering it. Handle invalid JSON, incomplete responses, API errors, timeouts, rate limits, quota exhaustion, and unavailable models.
+
+Provide a meaningful retry option.
+
+Never display fabricated AI recommendations as if Gemini generated them.
+
+If the Gemini API is unavailable or no valid API key is configured, clearly explain the problem. Basic local profiling may still work, but the AI recommendation section must show that AI analysis is unavailable rather than pretending to have completed it.
+
+Use server-side secrets for Gemini API credentials. Never place the Gemini API key in the public repository or client bundle.
+
+---
+
+## 12. DYNAMIC ALGORITHM RECOMMENDATIONS — CRITICAL
+
+The application must dynamically recommend and rank machine learning algorithms based on the uploaded dataset, identified analytical objectives, and available features.
+
+**The recommendations must NOT be restricted to a predefined list of algorithms.**
+
+This requirement is central to the assignment.
+
+Do not implement a static list that always recommends the same three or five algorithms.
+
+Do not hardcode the recommendation rankings.
+
+Do not return the same analysis regardless of which dataset is uploaded.
+
+Gemini must reason about the actual dataset profile and may propose suitable algorithms beyond common examples when justified.
+
+Possible examples include:
+
+- Logistic regression.
+- Linear and regularized regression.
+- Decision trees.
+- Random forests.
+- Gradient boosting.
+- Support vector machines.
+- Naive Bayes.
+- k-nearest neighbors.
+- Neural networks.
+- K-means.
+- Hierarchical clustering.
+- DBSCAN.
+- Isolation Forest.
+- Local Outlier Factor.
+- ARIMA-family models.
+- Exponential smoothing.
+- Gradient boosting for forecasting.
+- Association-rule mining.
+- Principal component analysis.
+- Other suitable algorithms supported by the analytical objective.
+
+These examples are illustrative only. They must never become a closed, fixed recommendation list.
+
+For every identified analytical objective, generate a ranked list of suitable candidates. The number of recommendations should depend on the objective and dataset, rather than being forced to a fixed number.
+
+For each recommended algorithm, provide:
+
+1. Algorithm name.
+2. Analytical task it addresses.
+3. Ranking position.
+4. A concise explanation of why it suits this dataset.
+5. The dataset characteristics that support the choice.
+6. Advantages.
+7. Limitations and assumptions.
+8. Preprocessing requirements.
+9. Important hyperparameters to consider.
+10. Recommended evaluation metrics.
+11. Computational considerations.
+12. Interpretability considerations.
+13. A confidence or suitability score with a clear explanation of its meaning.
+
+Do not describe an untested algorithm as empirically proven to be the best model.
+
+If no model has been trained and evaluated, use language such as "recommended candidate" or "best initial choice based on the available data profile."
+
+Clearly distinguish between a heuristic suitability score and an experimentally measured performance score.
+
+---
+
+## 13. SELECT THE BEST-SUITED ALGORITHM FOR EACH OBJECTIVE
+
+For every identified analytical objective, provide a separate recommended first-choice algorithm and justify the selection.
+
+For example, a sales dataset with historical dates might support forecasting, while a customer dataset without a defined target might support clustering or segmentation.
+
+These are illustrative examples, not fixed outputs.
+
+For each objective, explain:
+
+- Why the selected algorithm is a suitable starting point.
+- Why it may be preferable to the alternatives.
+- Which assumptions must hold.
+- What preprocessing is required.
+- What validation approach is appropriate.
+- Which metrics should be used.
+- What additional information could change the recommendation.
+- What risks or limitations remain.
+
+When multiple objectives are relevant, recommend a different best-suited algorithm for each objective where appropriate.
+
+Do not assume that one algorithm is best for every business question.
+
+When the dataset is too small, lacks an appropriate target, contains unsuitable variables, or does not support a reliable recommendation, explain that limitation instead of forcing a choice.
+
+---
+
+## 14. STATISTICAL AND ANALYTICAL TECHNIQUES
+
+Recommend relevant statistical and analytical techniques in addition to machine learning.
+
+Consider, where suitable:
+
+- Descriptive statistics.
+- Correlation analysis.
+- Covariance analysis.
+- Cross-tabulation.
+- Chi-square tests.
+- t-tests.
+- ANOVA.
+- Non-parametric tests.
+- Confidence intervals.
+- Effect sizes.
+- Regression analysis.
+- Multicollinearity checks.
+- Statistical significance testing.
+- Time-series decomposition.
+- Trend and seasonality analysis.
+- Cohort analysis.
+- RFM analysis.
+- Pareto analysis.
+- Market basket analysis.
+- Funnel analysis.
+- Segmentation.
+- Sensitivity analysis.
+- Scenario analysis.
+- Feature importance and model explanation.
+
+For each suggested technique, state its purpose, why it fits the dataset, the assumptions that must be checked, and the potential business value.
+
+Do not recommend a statistical test without checking whether the available data and assumptions make it appropriate.
+
+Explain that correlation does not by itself establish causation.
+
+---
+
+## 15. BUSINESS APPLICATIONS, EXPECTED OUTCOMES, AND LIMITATIONS
+
+Translate technical recommendations into understandable business language suitable for an MBA student and business evaluator.
+
+For every major analysis, explain:
+
+- The business problem it could help address.
+- The management decision it could support.
+- The type of insight expected.
+- The possible outcome or benefit.
+- The departments or business functions that could use it.
+- The limitations and risks.
+- The additional data required for stronger conclusions.
+
+Examples of business functions include marketing, sales, finance, operations, supply chain, customer relationship management, and strategic planning.
+
+Do not invent specific financial savings, revenue growth percentages, model accuracy, or other quantified business results without evidence.
+
+Distinguish expected analytical insights from verified business outcomes.
+
+Clearly explain when additional experiments, model training, business validation, or domain expertise would be needed.
+
+---
+
+## 16. PROFESSIONAL DASHBOARD AND USER EXPERIENCE
+
+Design a polished, modern, responsive business analytics interface.
+
+Use a restrained professional visual style with excellent readability, attractive cards, subtle borders, consistent spacing, clear typography, and meaningful charts.
+
+The application should feel like a genuine business analytics product, not a generic chatbot.
+
+Create the following sections:
+
+1. Authentication / Google Sign-In.
+2. Dashboard overview.
+3. Dataset upload.
+4. Dataset preview.
+5. Dataset profile.
+6. Data quality report.
+7. Preprocessing recommendations.
+8. Analytical objectives.
+9. Ranked algorithm recommendations.
+10. Best algorithm for each objective.
+11. Statistical techniques.
+12. Business applications and expected outcomes.
+13. Limitations and risk assessment.
+14. Exportable analysis report.
+15. Analysis history, if persistent storage is enabled.
+16. Account menu and sign-out.
+
+Include summary cards showing relevant values such as total rows, total columns, missing cells, duplicate rows, and detected analytical objectives.
+
+Use charts where they add value, such as numerical distributions, category frequencies, missing-value summaries, and correlations.
+
+Do not show meaningless charts when the data type does not support them.
+
+Use clear loading indicators and progress states. Make empty states informative. Make errors understandable to non-technical users.
+
+Ensure mobile, tablet, and desktop responsiveness.
+
+---
+
+## 17. RESULTS, REPORTS, AND EXPORT
+
+Provide a consolidated analysis report that includes:
+
+- Dataset overview.
+- Column-by-column profile.
+- Data-quality findings.
+- Preprocessing plan.
+- Analytical objectives.
+- Candidate target variables and predictors.
+- Ranked algorithm recommendations.
+- Best-suited algorithm for each objective.
+- Statistical techniques.
+- Business applications.
+- Expected outcomes.
+- Limitations and next steps.
+
+Allow users to export the analysis report to a downloadable format such as PDF or CSV where appropriate. A printable report or well-formatted HTML report is also acceptable.
+
+If exporting tabular recommendations to CSV, preserve readable column names and avoid malformed output.
+
+If PDF generation is implemented, verify that the file can actually be downloaded and opened.
+
+The report must contain the results for the current dataset, not a static template populated with invented recommendations.
+
+---
+
+## 18. PRIVACY, SECURITY, AND DATA HANDLING
+
+Implement secure handling of uploaded files and credentials.
+
+Requirements:
+
+- Authenticate protected requests.
+- Validate uploaded files.
+- Apply reasonable upload and request-size limits.
+- Never execute uploaded content as code.
+- Do not expose server secrets.
+- Do not commit private datasets.
+- Avoid unnecessary raw-data transmission to external AI services.
+- Disclose when dataset-derived information is sent to Gemini.
+- Avoid logging sensitive raw data.
+- Restrict access to private analysis history.
+- Handle errors without exposing internal secrets or stack traces to users.
+- Provide a way to clear the current dataset and its displayed analysis.
+- Do not persist uploaded datasets by default.
+- If temporary server-side storage is required, define cleanup and retention behavior.
+
+Do not imply that data is never transmitted externally if the application sends dataset-derived information to Gemini.
+
+---
+
+## 19. FUNCTIONAL TESTING AND QUALITY ASSURANCE
+
+Test the actual application with multiple datasets, not just a single example.
+
+Include tests using:
+
+1. A numerical business dataset suitable for regression.
+2. A classification dataset.
+3. A dataset with missing values.
+4. A dataset with categorical and numerical columns.
+5. A dataset suitable for clustering without an obvious target.
+6. A time-series dataset with a date column.
+7. A dataset containing duplicate rows.
+8. A dataset with constant or high-cardinality columns.
+9. A small dataset with insufficient information for strong conclusions.
+10. An Excel workbook containing multiple worksheets.
+
+Verify that different datasets can produce different profiles, objectives, and algorithm recommendations.
+
+Do not require every dataset to support every analytical technique.
+
+Test authentication and security:
+
+- Signed-out users cannot access protected features.
+- Google Sign-In works.
+- Sign-out works.
+- Protected endpoints reject unauthorized requests.
+- Firebase rules prevent unauthorized private-data access where Firestore is used.
+- Production-domain authentication works.
+- Refreshing a protected page does not break routing.
+
+Test Gemini integration:
+
+- Valid API configuration.
+- Missing API key.
+- Invalid API response.
+- Network or quota errors.
+- Retry behavior.
+- Structured-response validation.
+
+Test deployment:
+
+- Production build.
+- Production URL.
+- File upload and parsing in production.
+- Gemini analysis in production.
+- Google authentication in production.
+- Downloadable reports in production.
+
+Fix errors you discover. Do not simply list bugs while leaving them unresolved if you can fix them.
+
+---
+
+## 20. ACADEMIC EVALUATION PRIORITIES
+
+The faculty will evaluate the application using previously unseen datasets.
+
+The marking criteria are:
+
+A. Dataset upload and automatic data profiling — 5 marks.
+
+B. Successful Gemini API integration — 3 marks.
+
+C. Relevance and accuracy of algorithm recommendations — 2 marks.
+
+Prioritize these three criteria above unnecessary decorative features.
+
+The application must automatically profile uploaded datasets and generate recommendations that change according to the dataset's characteristics.
+
+Do not rely on a hardcoded demonstration dataset, static algorithm recommendations, prewritten Gemini responses, or mocked API calls.
+
+The faculty must be able to upload a new dataset and observe a genuine dataset-specific analysis.
+
+Actual execution or training of the recommended machine learning models is not mandatory, but the recommendations and explanations must be meaningful, technically defensible, and relevant to the dataset.
+
+---
+
+## 21. IMPLEMENTATION ORDER
+
+Build the project in the following order:
+
+Phase 1: Inspect the available AI Studio environment and select a compatible framework.
+
+Phase 2: Build the application shell, dashboard, and login screen.
+
+Phase 3: Implement genuine Firebase Google Sign-In and protected routes.
+
+Phase 4: Implement CSV and Excel upload, parsing, preview, and data profiling.
+
+Phase 5: Implement data-quality checks and preprocessing recommendations.
+
+Phase 6: Implement the secure Gemini API integration.
+
+Phase 7: Implement dynamic analytical objective discovery, algorithm ranking, objective-specific best choices, and statistical recommendations.
+
+Phase 8: Implement business insights, limitations, and report export.
+
+Phase 9: Implement error handling, responsiveness, and privacy safeguards.
+
+Phase 10: Test the application with varied datasets and fix discovered issues.
+
+Phase 11: Prepare and populate the GitHub repository if authorized.
+
+Phase 12: Connect Vercel, configure production environment variables, and deploy if authorized.
+
+Phase 13: Verify production Google Sign-In, Gemini analysis, dataset upload, and report generation.
+
+Do not stop at the end of any phase if the environment permits you to continue implementing the next phase.
+
+---
+
+## 22. EXTERNAL ACCOUNT AND RESOURCE SETUP RULES
+
+I want Firebase, GitHub, and Vercel to be connected with as little manual effort as possible.
+
+Use available authorized integrations and tools to create or configure the required resources.
+
+Do not ask me to perform tasks that the environment can genuinely complete itself.
+
+However, do not claim access to my accounts without authorization. Do not attempt to bypass login, OAuth consent, security rules, billing approvals, or other account permissions.
+
+If a task requires my authorization, identify the precise action needed. Complete every independent part of the work that does not depend on that authorization.
+
+Maintain consistent naming wherever supported:
+
+Application: AI-Powered Data Analytics Advisor
+
+GitHub repository: ai-powered-data-analytics-advisor
+
+Vercel project: ai-powered-data-analytics-advisor
+
+Use a consistent project identifier for Firebase resources where permitted, but respect Firebase's project-ID restrictions and existing account resources. Do not assume that a project ID or domain is available before verifying it.
+
+A real Google Sign-In implementation is mandatory. A real Gemini API integration is mandatory. GitHub and Vercel setup must be completed when the required integrations and authorizations are available.
+
+---
+
+## 23. FINAL DELIVERABLES
+
+At completion, provide:
+
+1. A working application preview.
+2. A working production URL, if deployment succeeds.
+3. The actual GitHub repository URL, if repository creation succeeds.
+4. Confirmation of Firebase project integration and Google provider configuration.
+5. Confirmation that Google Sign-In was tested on the production domain.
+6. Confirmation that the Gemini API generates dynamic dataset-specific recommendations.
+7. Confirmation that CSV and Excel upload and automatic profiling work.
+8. A list of the datasets or test scenarios used.
+9. A summary of the implemented features.
+10. A list of any remaining configuration steps that require my authorization.
+11. A concise explanation of how to demonstrate the project to my faculty.
+12. A list of required environment variables, without revealing their secret values.
+
+Clearly distinguish between completed, tested, untested, and blocked tasks.
+
+Do not invent repository URLs, deployment URLs, Firebase project IDs, credentials, test results, or account connections.
+
+If any external integration cannot be completed from the current environment, finish the rest of the application and provide the smallest actionable setup instructions.
+
+---
+
+## 24. FINAL ACCEPTANCE CHECKLIST
+
+Before declaring the project complete, verify all of the following:
+
+[ ] Opening the application while signed out displays the Google Sign-In page.
+
+[ ] Google Sign-In uses real Firebase Authentication.
+
+[ ] The protected dashboard cannot be accessed without authentication.
+
+[ ] Authenticated users can sign out.
+
+[ ] CSV upload works with real files.
+
+[ ] Excel upload works with real workbooks.
+
+[ ] The application automatically reads columns, infers types, and profiles the dataset.
+
+[ ] Missing values, duplicates, and relevant quality issues are detected.
+
+[ ] Preprocessing recommendations reflect the actual dataset.
+
+[ ] Analytical objectives and possible target variables are identified dynamically.
+
+[ ] Gemini API integration is real and securely implemented.
+
+[ ] Algorithm recommendations are generated dynamically rather than copied from a fixed list.
+
+[ ] The system is not restricted to a predefined algorithm list.
+
+[ ] The best-suited algorithm is explained separately for each relevant objective.
+
+[ ] Statistical techniques and business applications are recommended appropriately.
+
+[ ] Limitations and assumptions are clearly communicated.
+
+[ ] Recommendations change when the uploaded dataset changes.
+
+[ ] API errors and invalid files are handled properly.
+
+[ ] Reports contain actual analysis results.
+
+[ ] The GitHub repository exists and contains the project, if repository setup was authorized and completed.
+
+[ ] The Vercel production deployment exists and works, if deployment authorization was available.
+
+[ ] Google Sign-In and Gemini integration have been verified on the deployed application.
+
+**FINAL INSTRUCTION:** Begin implementing the actual application now. Focus on working functionality over decorative mockups. Google Sign-In must not be omitted, Firebase authentication must not be simulated, and Gemini-powered dataset-specific recommendations must not be replaced by hardcoded responses. Complete every step that the available environment and authorized integrations genuinely permit, then report the actual status of each deliverable.
